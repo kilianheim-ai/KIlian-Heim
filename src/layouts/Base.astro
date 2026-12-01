@@ -8,7 +8,9 @@ import Footer from '../components/Footer.astro';
 import { company } from '../data/site';
 
 interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex: noindexProp = false } = Astro.props;
+// Vorschau-Builds (PREVIEW=1) nie indexieren – sonst Duplicate Content zur echten Domain
+const noindex = noindexProp || process.env.PREVIEW === '1';
 const fullTitle = Astro.url.pathname === '/' ? `${company.brand} ${company.owner} · Rauchfangkehrer im Zillertal` : `${title} · ${company.brand}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? company.url).href;
 const ogImage = new URL('/og-image.jpg', Astro.site ?? company.url).href;
