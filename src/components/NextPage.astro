@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<section class="section section--tight" aria-label={`Weiter zu ${label}`}>
+  <div class="container next">
+    <p class="eyebrow">Weiter</p>
+    <a href={href} class="next__link">{label} <Icon name="arrow" size={36} /></a>
+  </div>
+</section>
+
+<style>
+  .next { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .next__link {
+    display: inline-flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+    font-family: var(--font-display); font-size: var(--fs-h2); letter-spacing: -0.025em; line-height: 1.05;
+    transition: color 0.4s;
+  }
+  .next__link :global(svg) { transition: transform 0.6s var(--ease); }
+  .next__link:hover { color: var(--copper); }
+  .next__link:hover :global(svg) { transform: translateX(10px); }
+</style>

@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceList from '../components/ServiceList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import NextPage from '../components/NextPage.astro';
+import loescher from '../assets/images/loescher.jpg';
+
+const services = [
+  {
+    title: 'Prüfung und Wartung',
+    text: 'Feuerlöscher müssen alle zwei Jahre überprüft werden. Als autorisierter Prüfdienst übernehmen wir die normgerechte Überprüfung und Wartung – zu Hause und im Betrieb.',
+  },
+  {
+    title: 'Fülldienst',
+    text: 'Nach einem Einsatz oder bei Bedarf befüllen wir deinen Feuerlöscher fachgerecht, damit er im Ernstfall wieder einsatzbereit ist.',
+  },
+  {
+    title: 'Verkauf',
+    text: 'Wir beraten beim Neukauf und finden mit dir das passende Gerät – ob Schaum- oder Pulverlöscher. Auf Wunsch auch Rauchmelder und weiteres Zubehör.',
+    points: ['Schaumlöscher', 'Pulverlöscher', 'Rauchmelder'],
+  },
+  {
+    title: 'Entsorgung',
+    text: 'Ist dein alter Feuerlöscher nicht mehr verwendbar, übernehmen wir die fachgerechte Entsorgung.',
+  },
+  {
+    title: 'Beratung und Handhabung',
+    text: 'Wir beraten persönlich und zeigen auf Wunsch die richtige Handhabung – auch als Vorführung für Mitarbeiterinnen und Mitarbeiter in deinem Betrieb.',
+  },
+];
+
+const questions = [
+  'Reicht ein Feuerlöscher im Haus – oder wäre ein zweiter sinnvoll?',
+  'Brauche ich einen Schaum- oder einen Pulverlöscher?',
+  'Ist mein alter Feuerlöscher noch verwendbar – oder gehört er fachgerecht entsorgt?',
+];
+---
+<Base
+  title="Feuerlöscher"
+  description="Autorisierter Prüf- und Fülldienst für Feuerlöscher im Zillertal: Überprüfung alle zwei Jahre, Befüllung, Verkauf, Entsorgung und Einschulung in die richtige Handhabung."
+>
+  <PageHero
+    eyebrow="Feuerlöscher · Prüf- und Fülldienst"
+    title="Vertrauen ist gut. <em>Kontrolle</em> ist besser."
+    lead="Feuerlöscher retten im Ernstfall wertvolle Zeit. Wir sind autorisierter Prüf- und Fülldienst und sorgen dafür, dass alles griffbereit und einsatzbereit ist."
+    image={loescher}
+  />
+
+  <section class="section" aria-labelledby="interval-title">
+    <div class="container grid-2">
+      <div class="interval" data-reveal>
+        <p class="interval__num">2</p>
+        <p class="interval__label">Jahre – so oft müssen Feuerlöscher überprüft werden.</p>
+      </div>
+      <div class="stack" style="--stack:1.75rem">
+        <p class="eyebrow" data-reveal>Schon daran gedacht?</p>
+        <h2 id="interval-title" data-reveal style="--d:1">Fragen, die wir <em>oft</em> hören.</h2>
+        <ol role="list" class="questions">
+          {questions.map((q, i) => (
+            <li data-reveal style={`--d:${i + 2}`}><span>?</span>{q}</li>
+          ))}
+        </ol>
+        <p class="muted" data-reveal style="--d:5">
+          Rund um diese Fragen hilft dir dein Kaminfachmann. Denn wir kümmern uns nicht nur um Kamin und Feuerstätte,
+          sondern sind auch autorisierter Prüf- und Fülldienst für Feuerlöscher.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="leistungen-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Leistungen</p>
+          <h2 id="leistungen-title" data-reveal style="--d:1">Für dein Zuhause und deinen Betrieb.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Wir sorgen für deine Sicherheit – zu Hause und im Betrieb. Weil rasches Handeln zählt.</p>
+      </div>
+      <ServiceList items={services} />
+    </div>
+  </section>
+
+  <NextPage href="/team/" label="Das Team hinter dem Kaminfachmann" />
+
+  <CtaBand title="Prüfung <em>fällig</em>? Wir kommen vorbei." text="Ruf uns an oder schreib uns – wir vereinbaren einen Termin für Überprüfung, Befüllung oder Beratung." />
+</Base>
+
+<style>
+  .interval {
+    position: relative; aspect-ratio: 1; max-width: 30rem; width: 100%;
+    border-radius: 50%; border: 1px solid var(--line);
+    display: grid; place-content: center; text-align: center; padding: 3rem;
+    background: radial-gradient(circle at 50% 60%, rgba(192, 106, 53, 0.12), transparent 65%);
+  }
+  .interval::before {
+    content: ''; position: absolute; inset: 1.25rem; border-radius: 50%; border: 1px dashed rgba(192, 106, 53, 0.35);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .interval::before { animation: spin 60s linear infinite; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .interval__num { font-family: var(--font-display); font-size: clamp(7rem, 5rem + 10vw, 13rem); line-height: 0.9; color: var(--copper); letter-spacing: -0.05em; }
+  .interval__label { max-width: 16rem; margin-inline: auto; color: var(--stone-dark); font-weight: 600; }
+  .questions { display: grid; gap: 0; }
+  .questions li {
+    display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; align-items: baseline;
+    padding: 1.15rem 0; border-top: 1px solid var(--line);
+    font-family: var(--font-display); font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); line-height: 1.3; letter-spacing: -0.01em;
+  }
+  .questions li:last-child { border-bottom: 1px solid var(--line); }
+  .questions span { color: var(--copper); font-style: italic; }
+</style>

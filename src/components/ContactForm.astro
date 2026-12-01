@@ -1,0 +1,202 @@
+---
+/**
+ * Kontaktformular mit echter Versandlogik:
+ *  - Standard: POST an /api/kontakt.php (PHP-Mailer, liegt in public/api/, läuft auf jedem PHP-Hosting)
+ *  - Alternativ: PUBLIC_FORM_ENDPOINT setzen (z. B. Formspree, Web3Forms, eigener Endpoint)
+ * Ohne JavaScript funktioniert das Formular als klassischer POST.
+ */
+import Icon from './Icon.astro';
+import { company } from '../data/site';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/kontakt.php';
+const topics = ['Kamin & Rauchfang', 'Kaminsanierung', 'Brandschutz', 'Feuerlöscher', 'Beratung & Verkauf', 'Sonstiges'];
+---
+<form class="form" action={endpoint} method="post" novalidate data-contact-form>
+  <fieldset class="form__topics">
+    <legend class="form__label">Worum geht es?</legend>
+    <div class="chips">
+      {topics.map((t, i) => (
+        <label class="chip">
+          <input type="radio" name="thema" value={t} checked={i === 0} />
+          <span>{t}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="form__grid">
+    <div class="field">
+      <input id="f-name" name="name" type="text" autocomplete="name" required placeholder=" " />
+      <label for="f-name">Name *</label>
+      <p class="field__error" id="f-name-err">Bitte gib deinen Namen an.</p>
+    </div>
+    <div class="field">
+      <input id="f-phone" name="telefon" type="tel" autocomplete="tel" placeholder=" " />
+      <label for="f-phone">Telefon</label>
+    </div>
+    <div class="field field--full">
+      <input id="f-email" name="email" type="email" autocomplete="email" required placeholder=" " />
+      <label for="f-email">E-Mail *</label>
+      <p class="field__error" id="f-email-err">Bitte gib eine gültige E-Mail-Adresse an.</p>
+    </div>
+    <div class="field field--full">
+      <textarea id="f-msg" name="nachricht" rows="5" required placeholder=" "></textarea>
+      <label for="f-msg">Nachricht *</label>
+      <p class="field__error" id="f-msg-err">Bitte schreib uns kurz, worum es geht.</p>
+    </div>
+  </div>
+
+  <!-- Honeypot gegen Spam -->
+  <div class="hp" aria-hidden="true">
+    <label for="f-website">Website</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <label class="consent">
+    <input type="checkbox" name="datenschutz" value="ja" required />
+    <span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. *</span>
+  </label>
+  <p class="field__error consent__error" id="f-consent-err">Bitte bestätige die Datenschutzerklärung.</p>
+
+  <div class="form__foot">
+    <button type="submit" class="btn btn--accent" data-submit>
+      <span data-submit-label>Anfrage senden</span>
+      <Icon name="arrow" class="btn__icon" />
+    </button>
+    <p class="form__hint">* Pflichtfelder</p>
+  </div>
+
+  <div class="form__status" role="status" aria-live="polite" data-status hidden></div>
+</form>
+
+<template id="form-success">
+  <div class="success">
+    <span class="success__icon"><Icon name="check" size={28} /></span>
+    <h3>Danke für deine Nachricht!</h3>
+    <p>Wir melden uns so bald wie möglich bei dir. In dringenden Fällen erreichst du uns direkt unter <a href={company.phoneHref}>{company.phoneDisplay}</a>.</p>
+  </div>
+</template>
+
+<style>
+  .form { display: grid; gap: 2rem; }
+  .form__label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone-dark); margin-bottom: 1rem; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span {
+    display: inline-block; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--line);
+    font-size: var(--fs-sm); font-weight: 600; cursor: pointer; transition: all 0.3s var(--ease);
+  }
+  .chip span:hover { border-color: var(--ink); }
+  .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip input:focus-visible + span { outline: 2px solid var(--copper); outline-offset: 2px; }
+
+  .form__grid { display: grid; gap: 1.25rem 1.5rem; }
+  @media (min-width: 640px) { .form__grid { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
+  .field { position: relative; }
+  .field input, .field textarea {
+    width: 100%; padding: 1.55rem 0 0.6rem; border: 0; border-bottom: 1px solid rgba(20, 19, 18, 0.25);
+    background: transparent; border-radius: 0; font-size: 1.05rem; outline: none;
+    transition: border-color 0.3s;
+  }
+  .field textarea { resize: vertical; min-height: 8rem; }
+  .field label {
+    position: absolute; left: 0; top: 1.4rem; color: var(--stone-dark); pointer-events: none;
+    transform-origin: left top; transition: transform 0.35s var(--ease), color 0.3s;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--copper); }
+  .field input:focus + label, .field textarea:focus + label,
+  .field input:not(:placeholder-shown) + label, .field textarea:not(:placeholder-shown) + label {
+    transform: translateY(-1.15rem) scale(0.78); color: var(--copper-strong);
+  }
+  .field__error { display: none; margin-top: 0.4rem; font-size: var(--fs-sm); color: #a3341c; }
+  .is-invalid .field__error, .consent__error.is-visible { display: block; }
+  .is-invalid input, .is-invalid textarea { border-color: #a3341c; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; font-size: var(--fs-sm); color: var(--stone-dark); cursor: pointer; }
+  .consent input { width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; accent-color: var(--copper); }
+  .consent a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .consent__error { margin-top: -1.25rem; }
+
+  .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; justify-content: space-between; }
+  .form__hint { font-size: var(--fs-sm); color: var(--stone); }
+  .form__status { padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: #f6e3dc; color: #7a2a16; font-size: var(--fs-sm); }
+  .form__status a { text-decoration: underline; }
+  [data-submit][aria-busy='true'] { opacity: 0.7; pointer-events: none; }
+
+  :global(.success) { display: grid; gap: 1rem; justify-items: start; padding: 2.5rem 0; }
+  :global(.success__icon) { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--copper); color: #fff; }
+  :global(.success h3) { font-size: var(--fs-h3); }
+  :global(.success a) { color: var(--copper-strong); font-weight: 650; }
+</style>
+
+<script>
+  import { company } from '../data/site';
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const consent = form.querySelector<HTMLInputElement>('input[name="datenschutz"]')!;
+    const consentErr = form.querySelector<HTMLElement>('#f-consent-err')!;
+
+    const validate = () => {
+      let ok = true;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field [required]').forEach((el) => {
+        const valid = el.value.trim() !== '' && el.checkValidity();
+        const field = el.closest('.field')!;
+        field.classList.toggle('is-invalid', !valid);
+        el.setAttribute('aria-invalid', String(!valid));
+        const err = field.querySelector('.field__error');
+        if (err) el.setAttribute('aria-describedby', err.id);
+        if (!valid && ok) { el.focus(); ok = false; }
+      });
+      consentErr.classList.toggle('is-visible', !consent.checked);
+      if (!consent.checked && ok) { consent.focus(); ok = false; }
+      return ok;
+    };
+
+    form.addEventListener('input', (e) => {
+      const field = (e.target as HTMLElement).closest('.field');
+      if (field?.classList.contains('is-invalid')) {
+        const el = field.querySelector<HTMLInputElement>('[required]');
+        if (el && el.value.trim() && el.checkValidity()) field.classList.remove('is-invalid');
+      }
+      if (e.target === consent && consent.checked) consentErr.classList.remove('is-visible');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.hidden = true;
+      if (!validate()) return;
+
+      submit.setAttribute('aria-busy', 'true');
+      label.textContent = 'Wird gesendet …';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        // Nur eine ausdrückliche Bestätigung zählt (schützt vor Hosts, die die PHP-Datei bloß ausliefern)
+        const data = await res.json().catch(() => null);
+        if (!data || (data.ok !== true && !data.success)) throw new Error('unconfirmed');
+        const tpl = document.querySelector<HTMLTemplateElement>('#form-success')!;
+        form.replaceWith(tpl.content.cloneNode(true));
+      } catch {
+        const data = new FormData(form);
+        const body = encodeURIComponent(
+          `Thema: ${data.get('thema')}\nName: ${data.get('name')}\nTelefon: ${data.get('telefon') || '-'}\nE-Mail: ${data.get('email')}\n\n${data.get('nachricht')}`,
+        );
+        const mailto = `mailto:${company.email}?subject=${encodeURIComponent('Anfrage über kaminfachmann.com')}&body=${body}`;
+        status.innerHTML = `Die Nachricht konnte gerade nicht automatisch versendet werden. Bitte <a href="${mailto}">sende sie per E-Mail</a> oder ruf uns an: <a href="${company.phoneHref}">${company.phoneDisplay}</a>.`;
+        status.hidden = false;
+      } finally {
+        submit.removeAttribute('aria-busy');
+        label.textContent = 'Anfrage senden';
+      }
+    });
+  }
+</script>

@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceList from '../components/ServiceList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import NextPage from '../components/NextPage.astro';
+import kamin from '../assets/images/kamin.jpg';
+import glut from '../assets/images/glut.jpg';
+
+const services = [
+  {
+    title: 'Kaminreinigung',
+    text: 'Ein verrußter Kamin ist ein Sicherheitsrisiko und kostet Geld. Mit der regelmäßigen Kehrung bleibt dein Rauchfang frei, sicher und effizient.',
+  },
+  {
+    title: 'Überprüfung und Wartung',
+    text: 'Wir kennen den Zustand deiner Heizungsanlage und sorgen mit regelmäßigen Kontrollen für Sicherheit, Effizienz und Umweltschutz – inklusive Befundkontrollen und Überprüfungen nach den Tiroler Vorschriften.',
+    points: ['Videoinspektion', 'Verbrennungsluftzufuhr', 'Druckverhältnisse', 'Wirkungsgrad'],
+  },
+  {
+    title: 'Kaminsanierung',
+    text: 'Wenn ein Kamin in die Jahre gekommen ist, beraten wir zur passenden Sanierung und begleiten die fachgerechte Umsetzung.',
+  },
+  {
+    title: 'Einzelfeuerstätten',
+    text: 'Reinigung, Überprüfung und Wartung für Öfen, Herde und andere Einzelfeuerstätten – damit sie zuverlässig und sauber brennen.',
+  },
+  {
+    title: 'Offene Kamine',
+    text: 'Gemütlichkeit mit gutem Gefühl: Wir reinigen, überprüfen und warten offene Kamine fachgerecht.',
+  },
+  {
+    title: 'Zentralheizungsanlagen',
+    text: 'Reinigung, Überprüfung und Wartung von Zentralheizungsanlagen sowie die Wartung von Brennwertgasführungen und Rauchgasfiltern.',
+  },
+  {
+    id: 'beratung',
+    title: 'Beratung und Verkauf',
+    text: 'Ob Neubau, Zubau oder Umbau: Wir beraten fachkundig rund um Kamin, Feuerstätte, Kaminsanierung, richtiges Heizen, Energieeffizienz und Brandschutz – und verkaufen Öfen, Herde und mehr.',
+    points: ['Öfen & Herde', 'Kaminabnahme im Rohbau', 'Richtiges Heizen', 'Energieeffizienz'],
+  },
+];
+---
+<Base
+  title="Kamin & Rauchfang"
+  description="Kaminreinigung, Überprüfung und Wartung, Kaminsanierung sowie Beratung und Verkauf – für Einzelfeuerstätten, offene Kamine und Zentralheizungsanlagen im Zillertal."
+>
+  <PageHero
+    eyebrow="Kamin & Rauchfang"
+    title="Sauber kehren. <em>Sicher</em> heizen."
+    lead="Reinigung, Überprüfung und Wartung für Einzelfeuerstätten, offene Kamine und Zentralheizungsanlagen – dazu Kaminsanierung, Beratung und Verkauf."
+    image={kamin}
+  />
+
+  <section class="section" aria-labelledby="warum-title">
+    <div class="container grid-2 grid-2--wide-left">
+      <div class="stack" style="--stack:1.75rem">
+        <p class="eyebrow" data-reveal>Warum regelmäßig?</p>
+        <h2 id="warum-title" data-reveal style="--d:1">Sparsam, sauber und <em>sorgenfrei</em> heizen.</h2>
+        <p class="lead" data-reveal style="--d:2">
+          Ein verrußter Kamin ist ein Sicherheitsrisiko und kostet Geld. Dein Kaminfachmann kennt den Zustand deiner
+          Heizungsanlage und sorgt mit regelmäßigen Kontrollen für Sicherheit, Effizienz und Umweltschutz.
+        </p>
+      </div>
+      <ul role="list" class="check-list" data-reveal style="--d:2">
+        <li>Sicherheit für dein Zuhause</li>
+        <li>Effizient heizen – Kosten sparen</li>
+        <li>Weniger Emissionen, mehr Umweltschutz</li>
+        <li>Beratung für Neubau, Sanierung oder bestehende Heizungsanlage</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="leistungen-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Leistungen</p>
+          <h2 id="leistungen-title" data-reveal style="--d:1">Was wir für deinen Kamin tun.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Von der regelmäßigen Kehrung bis zur Beratung beim Neubau – alles aus einer Hand.</p>
+      </div>
+      <ServiceList items={services} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="neubau-title">
+    <div class="container grid-2 grid-2--wide-right">
+      <div class="media media--zoom neubau__media" data-reveal="mask">
+        <Picture src={glut} alt="Glut in einer Feuerstätte" formats={['avif', 'webp']} widths={[600, 1000, 1500]} sizes="(min-width: 900px) 50vw, 100vw" />
+      </div>
+      <div class="stack" style="--stack:1.75rem">
+        <p class="eyebrow" data-reveal>Neubau · Zubau · Umbau</p>
+        <h2 id="neubau-title" data-reveal style="--d:1">Gut geplant, bevor das erste Feuer brennt.</h2>
+        <p class="lead" data-reveal style="--d:2">
+          Auch Kaminabnahmen in Rohbauten, Informationen zu Löschhilfen und die Überprüfung bestehender Anlagen gehören zu
+          unseren Leistungen. Sprich uns früh an – dann passt alles zusammen.
+        </p>
+        <div data-reveal style="--d:3"><a href="/kontakt/" class="btn">Beratung anfragen <Icon name="arrow" class="btn__icon" /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <NextPage href="/brandschutz/" label="Brandschutz – Prüfung & Beratung" />
+
+  <CtaBand title="Kehrung oder Überprüfung <em>fällig</em>?" />
+</Base>
+
+<style>
+  .neubau__media { aspect-ratio: 5 / 4; }
+</style>

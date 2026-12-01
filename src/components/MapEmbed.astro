@@ -1,0 +1,55 @@
+---
+/** Google Maps erst nach aktiver Zustimmung laden (2-Klick-Lösung, DSGVO). */
+import Icon from './Icon.astro';
+import { company } from '../data/site';
+const q = encodeURIComponent(`${company.street}, ${company.zip} ${company.city}, Österreich`);
+const src = `https://www.google.com/maps?q=${q}&z=14&output=embed`;
+const route = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+---
+<div class="map" data-map data-src={src}>
+  <div class="map__placeholder">
+    <svg class="map__lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        {Array.from({ length: 14 }, (_, i) => (
+          <path d={`M-20 ${30 + i * 20} C 80 ${10 + i * 22}, 160 ${60 + i * 18}, 240 ${30 + i * 21} S 380 ${50 + i * 19}, 430 ${20 + i * 22}`} />
+        ))}
+      </g>
+    </svg>
+    <div class="map__content">
+      <span class="map__pin"><Icon name="pin" size={22} /></span>
+      <p class="map__addr"><strong>{company.street}</strong><br />{company.zip} {company.city} · {company.area}</p>
+      <p class="map__note">Mit dem Laden der Karte werden Daten an Google übertragen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn--light btn--sm" data-map-load>Karte laden</button>
+        <a href={route} class="btn btn--ghost-light btn--sm" target="_blank" rel="noopener noreferrer"><Icon name="route" size={16} /> Route planen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .map { position: relative; width: 100%; min-height: 420px; border-radius: var(--radius); overflow: hidden; background: var(--ink); color: var(--paper); }
+  @media (min-width: 760px) { .map { min-height: 0; aspect-ratio: 16 / 9; } }
+  .map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(0.4) contrast(1.05); }
+  .map__placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; }
+  .map__lines { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(247, 243, 237, 0.08); }
+  .map__content { position: relative; display: grid; justify-items: center; gap: 1rem; max-width: 26rem; }
+  .map__pin { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--copper); color: #fff; box-shadow: 0 0 0 10px rgba(192, 106, 53, 0.18); }
+  .map__addr { font-size: 1.05rem; }
+  .map__note { font-size: var(--fs-sm); color: rgba(247, 243, 237, 0.6); }
+  .map__note a { text-decoration: underline; }
+  .map .btn-row { justify-content: center; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((map) => {
+    map.querySelector('[data-map-load]')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = map.dataset.src!;
+      iframe.title = 'Standort auf Google Maps';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      map.replaceChildren(iframe);
+    });
+  });
+</script>

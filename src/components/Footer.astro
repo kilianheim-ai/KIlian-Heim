@@ -1,0 +1,62 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, legalNav, company } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer on-dark">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo tone="light" />
+        <p class="footer__claim">Sicherheit. Wärme. Vertrauen.<br /><span>Dein Tiroler Kaminfachmann im Zillertal.</span></p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <p class="footer__label">Leistungen</p>
+          <ul role="list">
+            {nav.slice(1).map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="footer__label">Kontakt</p>
+          <address>
+            <ul role="list">
+              <li><a href={company.phoneHref}><Icon name="phone" size={15} /> {company.phoneDisplay}</a></li>
+              <li><a href={`mailto:${company.email}`}><Icon name="mail" size={15} /> {company.email}</a></li>
+              <li><span><Icon name="pin" size={15} /> {company.street}<br />{company.zip} {company.city}</span></li>
+            </ul>
+          </address>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© {year} {company.owner} · {company.ownerTitle}</p>
+      <ul role="list" class="footer__legal">
+        {legalNav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: #0e0d0c; color: var(--paper); padding-top: clamp(4rem, 8vw, 6.5rem); padding-bottom: 2rem; }
+  .footer__top { display: grid; gap: 3.5rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 900px) { .footer__top { grid-template-columns: 1fr 1fr; } }
+  .footer__claim { margin-top: 2rem; font-family: var(--font-display); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .footer__claim span { color: var(--stone); }
+  .footer__cols { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .footer__label { font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--copper-light); margin-bottom: 1.25rem; }
+  .footer ul { display: grid; gap: 0.7rem; }
+  address { font-style: normal; }
+  .footer a, .footer address span { display: inline-flex; gap: 0.65rem; align-items: flex-start; color: rgba(247, 243, 237, 0.75); transition: color 0.3s; }
+  .footer a :global(svg), .footer address span :global(svg) { margin-top: 0.3rem; flex-shrink: 0; color: var(--stone); }
+  .footer a:hover { color: var(--paper); }
+  .footer__bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+    padding-top: 1.75rem; border-top: 1px solid var(--line-light);
+    font-size: var(--fs-sm); color: var(--stone);
+  }
+  .footer__legal { display: flex !important; gap: 1.5rem !important; }
+  .footer__legal a { color: var(--stone); }
+</style>

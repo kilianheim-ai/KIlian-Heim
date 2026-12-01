@@ -1,0 +1,111 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import berge from '../assets/images/berge.jpg';
+import { team, company } from '../data/site';
+
+const initials = (p: { first: string; last: string }) => `${p.first[0]}${p.last[0]}`;
+---
+<Base
+  title="Team"
+  description="Lerne das Team des Tiroler Kaminfachmanns kennen: Bezirks-Rauchfangkehrermeister Matthias Kerschbaumer, Seniorchef Valentin Kerschbaumer und ihr Team im Zillertal."
+>
+  <PageHero
+    eyebrow="Team"
+    title="Menschen, denen du dein Zuhause <em>anvertraust</em>."
+    lead="Ein Familienbetrieb mit Rauchfangkehrern, Brandschutz-Fachmann, Büro und Lehrlingen – vor allem im Zillertal für dich unterwegs."
+    compact
+  />
+
+  <section class="section" aria-labelledby="meister-title">
+    <div class="container grid-2 grid-2--wide-right">
+      <figure class="portrait" data-reveal="mask">
+        <Picture src={berge} alt="Abendstimmung über den Zillertaler Bergen, Rauch steigt aus einem Kamin" formats={['avif', 'webp']} widths={[600, 1000, 1500]} sizes="(min-width: 900px) 45vw, 100vw" />
+        <figcaption class="portrait__mono" aria-hidden="true">MK</figcaption>
+      </figure>
+      <div class="stack" style="--stack:1.75rem">
+        <p class="eyebrow" data-reveal>{company.ownerTitle}</p>
+        <h2 id="meister-title" data-reveal style="--d:1">Matthias Kerschbaumer</h2>
+        <blockquote class="quote" data-reveal style="--d:2">
+          <p>„Seit Jahren sind mein Vater Valentin, mein Team und ich vor allem im Zillertal für euch unterwegs. Bitte wendet euch bei allen Fragen an uns. Wir nehmen uns für euch Zeit und danken euch für das entgegengebrachte Vertrauen.“</p>
+        </blockquote>
+        <p class="muted" data-reveal style="--d:3">Juniorchef · gemeinsam mit Seniorchef Valentin Kerschbaumer</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Unser Team</p>
+          <h2 id="team-title" data-reveal style="--d:1">Gemeinsam für deine Sicherheit.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Vom Büro bis zur Baustelle: Jede und jeder im Team trägt dazu bei, dass du sicher und effizient heizen kannst.</p>
+      </div>
+
+      <div class="groups">
+        {team.map((g) => (
+          <div class="group">
+            <h3 class="group__title" data-reveal>{g.group}</h3>
+            <ul role="list" class="people">
+              {g.people.map((p, i) => (
+                <li class="person" data-reveal style={`--d:${i}`}>
+                  <span class="person__avatar" aria-hidden="true">{initials(p)}</span>
+                  <span class="person__text">
+                    <span class="person__name">{p.first} {p.last}</span>
+                    <span class="person__role">{p.role}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Lerne uns <em>persönlich</em> kennen." />
+</Base>
+
+<style>
+  .portrait { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--ink-2); }
+  .portrait :global(picture) { height: 100%; }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+  @media (max-width: 899px) { .portrait { aspect-ratio: 4 / 3; } }
+  .portrait__mono {
+    position: absolute; right: 1.5rem; bottom: 1.25rem;
+    font-family: var(--font-display); font-style: italic; font-size: clamp(4rem, 3rem + 4vw, 7rem); line-height: 1;
+    color: rgba(247, 243, 237, 0.9); letter-spacing: -0.04em;
+  }
+  .quote p {
+    font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem); line-height: 1.35; letter-spacing: -0.012em;
+  }
+  .quote { border-left: 2px solid var(--copper); padding-left: 1.5rem; }
+
+  .groups { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .group { display: grid; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .group { grid-template-columns: 0.8fr 2.2fr; gap: 3rem; padding: 2.5rem 0; } }
+  .group__title { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--copper-strong); padding-top: 1rem; }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+  .person {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.1rem; border-radius: var(--radius); background: var(--paper);
+    border: 1px solid transparent;
+    transition: border-color 0.4s var(--ease), transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .person:hover { border-color: rgba(192, 106, 53, 0.35); transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(20, 19, 18, 0.35); }
+  .person__avatar {
+    flex-shrink: 0; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--paper);
+    font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.02em;
+    transition: background-color 0.4s;
+  }
+  .person:hover .person__avatar { background: var(--copper); }
+  .person__text { display: grid; gap: 0.15rem; }
+  .person__name { font-weight: 700; letter-spacing: -0.005em; }
+  .person__role { font-size: var(--fs-sm); color: var(--stone-dark); }
+</style>

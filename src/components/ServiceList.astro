@@ -1,0 +1,57 @@
+---
+/** Redaktionelle, nummerierte Leistungsliste – bewusst ohne Karten-Overload. */
+export interface ServiceItem { title: string; text: string; points?: string[]; id?: string }
+interface Props { items: ServiceItem[]; dark?: boolean }
+const { items, dark = false } = Astro.props;
+---
+<ol role="list" class:list={['services', { 'services--dark': dark }]}>
+  {items.map((item, i) => (
+    <li class="services__item" id={item.id} data-reveal style={`--d:${i % 3}`}>
+      <span class="services__num">{String(i + 1).padStart(2, '0')}</span>
+      <h3 class="services__title">{item.title}</h3>
+      <div class="services__body">
+        <p>{item.text}</p>
+        {item.points && (
+          <ul role="list" class="services__points">
+            {item.points.map((p) => <li>{p}</li>)}
+          </ul>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .services { border-top: 1px solid var(--line); }
+  .services__item {
+    position: relative;
+    display: grid; gap: 0.75rem 2rem;
+    grid-template-columns: 3rem 1fr;
+    padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .services__item::before {
+    content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 100%;
+    background: var(--copper); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.8s var(--ease);
+  }
+  .services__item:hover::before { transform: scaleX(1); }
+  .services__num { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.08em; color: var(--stone); padding-top: 0.55rem; transition: color 0.4s; }
+  .services__item:hover .services__num { color: var(--copper); }
+  .services__title { font-size: var(--fs-h3); transition: transform 0.6s var(--ease); }
+  .services__body { grid-column: 2; color: var(--stone-dark); max-width: 40rem; }
+  .services__points { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .services__points li {
+    font-size: var(--fs-sm); font-weight: 600; color: var(--ink);
+    padding: 0.4rem 0.85rem; border: 1px solid var(--line); border-radius: 999px;
+  }
+  @media (min-width: 900px) {
+    .services__item { grid-template-columns: 4rem minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+    .services__body { grid-column: 3; padding-top: 0.4rem; }
+    .services__item:hover .services__title { transform: translateX(0.5rem); }
+  }
+  .services--dark, .services--dark .services__item { border-color: var(--line-light); }
+  .services--dark .services__body { color: rgba(247, 243, 237, 0.7); }
+  .services--dark .services__points li { color: var(--paper); border-color: var(--line-light); }
+</style>

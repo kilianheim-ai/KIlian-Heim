@@ -1,0 +1,112 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceList from '../components/ServiceList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import NextPage from '../components/NextPage.astro';
+import flamme from '../assets/images/flamme.jpg';
+import glut from '../assets/images/glut.jpg';
+
+const services = [
+  {
+    title: 'Professionelle Brandschutzlösungen',
+    text: 'Beratung, Wartung und Verkauf aus einer Hand: Wir verbinden die Überprüfung deiner Anlagen mit konkreten Maßnahmen, damit Brandgefahren gar nicht erst entstehen.',
+  },
+  {
+    title: 'Überprüfung von Feuerstätten',
+    text: 'Wir überprüfen Kamine und Feuerstätten und erkennen Mängel frühzeitig – mit Befundkontrollen und Überprüfungen gemäß Tiroler Gas-, Heizungs- und Klimaanlagengesetz, Feuerpolizeiordnung und Luftreinhaltegesetz.',
+  },
+  {
+    title: 'Vorbeugender Brandschutz',
+    text: 'Kamin- und Feuerstättenbrände lassen sich durch regelmäßige Kontrolle und fachgerechte Wartung wirksam vermeiden. Wir beseitigen Mängel und Brandgefahren und reinigen sämtliche Feuerungsanlagen.',
+  },
+  {
+    title: 'Brandschutzberatung',
+    text: 'Ob Neubau, Zubau oder Umbau: Wir beraten dich fachkundig zu Brandschutz, Feuerstätte und Löschhilfen – persönlich und verständlich.',
+  },
+  {
+    title: 'Brandschutzzubehör',
+    text: 'Verkauf bzw. Montage von Brandmeldern, Feuerlöschern, Löschdecken und weiterem Zubehör für dein Zuhause oder deinen Betrieb.',
+    points: ['Brandmelder', 'Feuerlöscher', 'Löschdecken'],
+  },
+];
+
+const checks = [
+  'Kontrolle der Verbrennungsluftzufuhr',
+  'Druckverhältnisse',
+  'Wirkungsgrad der Feuerstätte / der Heizung',
+  'Videoinspektion von Kamin und Abgasführungen',
+  'Wartung und Service von Rauchgasfiltern',
+  'Typenschildüberprüfung',
+  'Befundkontrollen und Überprüfungen gemäß Tiroler Gas-, Heizungs- und Klimaanlagengesetz, Feuerpolizeiordnung und Luftreinhaltegesetz',
+  'CO-Messung oder Überwachung',
+];
+const measures = [
+  'Beseitigung von Mängeln bzw. Brandgefahren',
+  'Reinigung sämtlicher Feuerungsanlagen',
+  'Wartung von Brennwertgasführungen',
+  'Vorbeugender Brandschutz: Verkauf bzw. Montage von Brandmeldern, Feuerlöschern, Löschdecken …',
+];
+---
+<Base
+  title="Brandschutz"
+  description="Vorbeugender Brandschutz vom Kaminfachmann: Überprüfung von Feuerstätten, CO-Messung, Videoinspektion, Brandschutzberatung sowie Verkauf und Montage von Brandmeldern und Löschdecken."
+>
+  <PageHero
+    eyebrow="Brandschutz · Beratung – Wartung – Verkauf"
+    title="Vorbeugen ist der <em>beste</em> Brandschutz."
+    lead="Kamin- und Feuerstättenbrände lassen sich durch regelmäßige Überprüfungen und fachgerechte Wartung wirksam vermeiden."
+    image={flamme}
+  />
+
+  <section class="section" aria-labelledby="leistungen-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Leistungen</p>
+          <h2 id="leistungen-title" data-reveal style="--d:1">Sicherheit, die man nicht sieht – aber spürt.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Wir überprüfen Kamine und Feuerstätten, erkennen Mängel frühzeitig und sorgen mit gezielten Maßnahmen, Reinigung und vorbeugendem Brandschutz für mehr Sicherheit in deinem Zuhause.</p>
+      </div>
+      <ServiceList items={services} />
+    </div>
+  </section>
+
+  <section class="section section--dark on-dark" aria-labelledby="pruef-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Im Detail</p>
+        <h2 id="pruef-title" data-reveal style="--d:1">Was wir prüfen – und was wir tun.</h2>
+      </div>
+      <div class="detail">
+        <div data-reveal>
+          <h3 class="detail__title"><span>A</span> Überprüfung</h3>
+          <ul role="list" class="check-list">{checks.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div data-reveal style="--d:1">
+          <h3 class="detail__title"><span>B</span> Maßnahmen & Verkauf</h3>
+          <ul role="list" class="check-list">{measures.map((c) => <li>{c}</li>)}</ul>
+          <div class="media media--zoom detail__media">
+            <Picture src={glut} alt="" formats={['avif', 'webp']} widths={[600, 1000]} sizes="(min-width: 900px) 40vw, 100vw" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NextPage href="/feuerloescher/" label="Feuerlöscher – Prüf- und Fülldienst" />
+
+  <CtaBand title="Lass deine Feuerstätte <em>prüfen</em>." />
+</Base>
+
+<style>
+  .detail { display: grid; gap: 3.5rem; }
+  @media (min-width: 900px) { .detail { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .detail__title { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-h4); margin-bottom: 1.5rem; }
+  .detail__title span {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    border: 1px solid var(--copper-light); color: var(--copper-light); font-family: var(--font-body); font-size: 0.85rem; font-weight: 700;
+  }
+  .detail__media { margin-top: 2.5rem; aspect-ratio: 16 / 9; }
+</style>

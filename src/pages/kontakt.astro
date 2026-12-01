@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site';
+---
+<Base
+  title="Kontakt"
+  description="Kontakt zum Tiroler Kaminfachmann Matthias Kerschbaumer in Mayrhofen: Telefon 0664 260 72 47, E-Mail info@kaminfachmann.com – oder direkt über das Kontaktformular."
+>
+  <PageHero
+    eyebrow="Kontakt"
+    title="Schreib uns. Oder ruf <em>einfach</em> an."
+    lead="Wir nehmen uns Zeit für deine Fragen rund um Kamin, Feuerstätte, Brandschutz und Feuerlöscher."
+    compact
+  />
+
+  <section class="section" aria-labelledby="kontakt-title">
+    <div class="container contact">
+      <aside class="contact__aside" aria-label="Kontaktdaten">
+        <h2 id="kontakt-title" class="contact__title" data-reveal>Tiroler Kaminfachmann<br /><span>Matthias Kerschbaumer</span></h2>
+        <ul role="list" class="channels">
+          <li data-reveal style="--d:1">
+            <a href={company.phoneHref} class="channel">
+              <span class="channel__icon"><Icon name="phone" size={20} /></span>
+              <span><span class="channel__label">Telefon</span><span class="channel__value">{company.phoneDisplay}</span></span>
+              <Icon name="arrow" class="channel__arrow" />
+            </a>
+          </li>
+          <li data-reveal style="--d:2">
+            <a href={`mailto:${company.email}`} class="channel">
+              <span class="channel__icon"><Icon name="mail" size={20} /></span>
+              <span><span class="channel__label">E-Mail</span><span class="channel__value">{company.email}</span></span>
+              <Icon name="arrow" class="channel__arrow" />
+            </a>
+          </li>
+          <li data-reveal style="--d:3">
+            <div class="channel channel--static">
+              <span class="channel__icon"><Icon name="pin" size={20} /></span>
+              <address><span class="channel__label">Adresse</span><span class="channel__value">{company.street}<br />{company.zip} {company.city}</span></address>
+            </div>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="contact__form" data-reveal style="--d:1">
+        <p class="eyebrow">Schreib uns</p>
+        <h2 class="contact__formtitle">Deine Anfrage</h2>
+        <div class="sent-msg" data-sent hidden></div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--sand" aria-labelledby="map-title">
+    <div class="container stack" style="--stack:2rem">
+      <div class="map-head">
+        <p class="eyebrow" data-reveal>Anfahrt</p>
+        <h2 id="map-title" data-reveal style="--d:1">Hier findest du uns.</h2>
+      </div>
+      <div data-reveal style="--d:2"><MapEmbed /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  @media (min-width: 1000px) { .contact { grid-template-columns: 0.85fr 1.15fr; } .contact__aside { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  .contact__title { font-size: var(--fs-h3); margin-bottom: 2rem; }
+  .contact__title span { color: var(--stone); }
+  .channels { display: grid; gap: 0.75rem; }
+  .channel {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.1rem;
+    padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: var(--radius);
+    transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease), transform 0.5s var(--ease);
+  }
+  a.channel:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+  .channel__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--paper-2); color: var(--copper-strong); transition: background-color 0.4s; }
+  a.channel:hover .channel__icon { background: var(--copper); color: #fff; }
+  .channel__label { display: block; font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--stone); }
+  .channel__value { display: block; font-weight: 650; font-size: 1.08rem; overflow-wrap: break-word; min-width: 0; }
+  .channel address { font-style: normal; }
+  @media (max-width: 420px) {
+    .channel { grid-template-columns: auto 1fr; padding: 1.1rem; gap: 0.9rem; }
+    .channel :global(.channel__arrow) { display: none; }
+    .channel__value { font-size: 1rem; }
+  }
+  .channel :global(.channel__arrow) { transition: transform 0.5s var(--ease); }
+  a.channel:hover :global(.channel__arrow) { transform: translateX(4px); }
+  .contact__form { padding: clamp(1.75rem, 4vw, 3.25rem); border-radius: calc(var(--radius) + 6px); background: #fff; box-shadow: 0 30px 80px -50px rgba(20, 19, 18, 0.4); }
+  .contact__formtitle { font-size: var(--fs-h3); margin: 1rem 0 2rem; }
+  .sent-msg { margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--paper-2); }
+</style>
+
+<script>
+  // Rückmeldung für den klassischen POST ohne JavaScript-Versand (Redirect vom PHP-Mailer)
+  const p = new URLSearchParams(location.search).get('gesendet');
+  const box = document.querySelector<HTMLElement>('[data-sent]');
+  if (p && box) {
+    box.textContent = p === '1' ? 'Danke für deine Nachricht! Wir melden uns so bald wie möglich.' : 'Die Nachricht konnte leider nicht versendet werden. Bitte ruf uns an oder schreib uns eine E-Mail.';
+    box.hidden = false;
+  }
+</script>

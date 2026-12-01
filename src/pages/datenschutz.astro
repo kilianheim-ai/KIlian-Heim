@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../data/site';
+---
+<Base title="Datenschutz" description="Datenschutzerklärung des Tiroler Kaminfachmanns Matthias Kerschbaumer." noindex>
+  <PageHero eyebrow="Rechtliches" title="Datenschutzerklärung" compact />
+  <section class="section">
+    <div class="container--narrow prose">
+      <p>Der Schutz deiner persönlichen Daten ist uns ein wichtiges Anliegen. Wir verarbeiten deine Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, DSG, TKG 2021). In dieser Erklärung informieren wir dich über die wichtigsten Aspekte der Datenverarbeitung auf dieser Website.</p>
+
+      <h2>Verantwortlicher</h2>
+      <p>
+        {company.legalName}<br />
+        {company.street}, {company.zip} {company.city}<br />
+        Telefon: <a href={company.phoneHref}>{company.phoneDisplay}</a><br />
+        E-Mail: <a href={`mailto:${company.email}`}>{company.email}</a>
+      </p>
+
+      <h2>Verwendung personenbezogener Daten</h2>
+      <p>Wir erheben, verarbeiten und nutzen personenbezogene Daten nur insoweit, als sie für die Bearbeitung deiner Anfrage, die Vertragsbegründung und -abwicklung sowie für Abrechnungszwecke erforderlich sind. Sollten wir Daten für einen anderen Zweck benötigen, fragen wir vorher um deine Erlaubnis.</p>
+
+      <h2>Kontaktformular und Anfragen</h2>
+      <p>Wenn du uns per Formular, E-Mail oder Telefon kontaktierst, werden deine Angaben (Name, E-Mail-Adresse, optional Telefonnummer, Thema und Nachricht) zur Bearbeitung der Anfrage und für Anschlussfragen gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Die Daten werden nicht ohne deine Einwilligung weitergegeben und gelöscht, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+      <h2>Server-Logfiles</h2>
+      <p>Beim Aufruf dieser Website werden durch den Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) kurzfristig in Logfiles gespeichert. Dies dient dem sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+      <h2>Cookies, Schriften und Analyse</h2>
+      <p>Diese Website setzt keine Tracking- oder Marketing-Cookies und verwendet keine Analyse-Dienste. Alle Schriften werden lokal von unserem Server geladen – es findet keine Verbindung zu Google Fonts statt.</p>
+
+      <h2>Google Maps</h2>
+      <p>Auf der Kontaktseite kannst du eine Karte von Google Maps (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) laden. Die Karte wird erst nach deinem Klick auf „Karte laden“ eingebunden; erst dann werden Daten wie deine IP-Adresse an Google übertragen, ggf. auch in die USA. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du durch das Neuladen der Seite jederzeit beendest. Weitere Informationen: <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Datenschutzerklärung von Google</a>.</p>
+
+      <h2>Deine Rechte</h2>
+      <p>Dir stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu. Wende dich dazu einfach per E-Mail oder Telefon an uns. Wenn du glaubst, dass die Verarbeitung deiner Daten gegen das Datenschutzrecht verstößt, kannst du dich bei der Aufsichtsbehörde beschweren – in Österreich ist dies die Datenschutzbehörde (<a href="https://www.dsb.gv.at" rel="noopener noreferrer" target="_blank">www.dsb.gv.at</a>).</p>
+    </div>
+  </section>
+</Base>
